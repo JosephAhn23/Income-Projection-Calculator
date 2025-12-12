@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Income Projection Calculator</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js -->
+  <script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+    }
+
+    #bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    #ui {
+      position: relative;
+      z-index: 10;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-slate-900">
+
+  <!-- 3D BACKGROUND -->
+  <canvas id="bg"></canvas>
+
+  <!-- UI OVERLAY -->
+  <div id="ui" class="min-h-screen flex items-center justify-center px-4">
+    <div class="w-full max-w-md bg-white/70 backdrop-blur-xl border border-slate-200 rounded-2xl p-8 shadow-xl space-y-6">
+
+      <h1 class="text-2xl font-bold text-center">
+        Income Projection Calculator
+      </h1>
+
+      <div>
+        <label class="text-sm text-slate-600">SaaS Coding Hours (×10)</label>
+        <input id="saas" type="number" step="0.25"
+          class="w-full mt-1 p-2 rounded bg-white/80 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+      </div>
+
+      <div>
+        <label class="text-sm text-slate-600">Lifestyle Project Hours (×6)</label>
+        <input id="projects" type="number" step="0.25"
+          class="w-full mt-1 p-2 rounded bg-white/80 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+      </div>
+
+      <div>
+        <label class="text-sm text-slate-600">CGPA (×4)</label>
+        <input id="cgpa" type="number" step="0.01"
+          class="w-full mt-1 p-2 rounded bg-white/80 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+      </div>
+
+      <div>
+        <label class="text-sm text-slate-600">Body Fat % (−0.5)</label>
+        <input id="bf" type="number" step="0.1"
+          class="w-full mt-1 p-2 rounded bg-white/80 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+      </div>
+
+      <button onclick="calculate()"
+        class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 transition font-semibold text-white">
+        Calculate
+      </button>
+
+      <h2 id="result" class="text-center text-xl text-indigo-600">
+        Income Projection Score: —
+      </h2>
+    </div>
+  </div>
+
+  <!-- Three.js + Logic -->
+  <script src="./script.js"></script>
+</body>
+</html>
